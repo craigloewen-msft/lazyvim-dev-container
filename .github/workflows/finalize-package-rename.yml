@@ -1,0 +1,47 @@
+name: Finalize GHCR package rename
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make renamed packages public
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          for package in \
+            lazyvim-dev-container \
+            'lazyvim-dev-container/lazyvim'; do
+            encoded="$(python -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$package")"
+            gh api --method PATCH \
+              "/users/$OWNER/packages/container/$encoded" \
+              -f visibility=public
+            printf 'public: %s\n' "$package"
+          done
+
+      - name: Delete superseded packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          for package in \
+            neovim-container-feature \
+            'neovim-container-feature/lazyvim'; do
+            encoded="$(python -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$package")"
+            if gh api "/users/$OWNER/packages/container/$encoded" >/dev/null 2>&1; then
+              gh api --method DELETE "/users/$OWNER/packages/container/$encoded"
+              printf 'deleted: %s\n' "$package"
+            else
+              printf 'already absent: %s\n' "$package"
+            fi
+          done
+
