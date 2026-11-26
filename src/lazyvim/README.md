@@ -5,7 +5,7 @@ used by its core and optional plugins.
 
 ```jsonc
 "features": {
-  "ghcr.io/craigloewen-msft/neovim-container-feature/lazyvim:1": {}
+  "ghcr.io/craigloewen-msft/lazyvim-dev-container/lazyvim:1": {}
 }
 ```
 

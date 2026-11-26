@@ -1,11 +1,11 @@
-# LazyVim Dev Container Feature
+# LazyVim Dev Container
 
 This repository provides a dev container feature that installs a complete
 [LazyVim](https://www.lazyvim.org/) base environment for Linux development containers.
 
 ```jsonc
 "features": {
-  "ghcr.io/craigloewen-msft/neovim-container-feature/lazyvim:1": {}
+  "ghcr.io/craigloewen-msft/lazyvim-dev-container/lazyvim:1": {}
 }
 ```
 

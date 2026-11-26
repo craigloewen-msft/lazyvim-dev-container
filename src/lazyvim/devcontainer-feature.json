@@ -1,9 +1,9 @@
 {
   "id": "lazyvim",
-  "version": "1.0.0",
-  "name": "LazyVim",
-  "description": "Installs Neovim, the official LazyVim starter, pre-synced plugins, and the complete set of recommended development tools.",
-  "documentationURL": "https://github.com/craigloewen-msft/neovim-container-feature/tree/main/src/lazyvim",
+  "version": "1.0.1",
+  "name": "LazyVim Dev Container",
+  "description": "Installs a complete LazyVim development container with Neovim, the official starter, pre-synced plugins, and recommended development tools.",
+  "documentationURL": "https://github.com/craigloewen-msft/lazyvim-dev-container/tree/main/src/lazyvim",
   "options": {
     "neovimVersion": {
       "type": "string",

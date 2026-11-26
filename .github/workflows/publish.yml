@@ -1,4 +1,4 @@
-name: Publish LazyVim feature
+name: Publish LazyVim Dev Container
 
 on:
   workflow_dispatch:

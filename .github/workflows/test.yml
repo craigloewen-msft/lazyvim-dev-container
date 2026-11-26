@@ -1,4 +1,4 @@
-name: Test LazyVim feature
+name: Test LazyVim Dev Container
 
 on:
   pull_request:
